@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>最後の1個のまんじゅう</title>
+<meta name="description" content="誰も見ていない隙に、こっそり食べる30秒ゲーム。無料・登録なし。">
+<meta property="og:title" content="最後の1個のまんじゅう"><meta property="og:description" content="誰も見ていない隙に、こっそり食べる30秒ゲーム。無料・登録なし。"><meta property="og:type" content="website"><meta property="og:url" content="https://hitokuchi-game.github.io/manju/"><meta property="og:image" content="https://hitokuchi-game.github.io/manju/card.png">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--wall:#f0b23e;--ink:#2b1710;--red:#d6321f;--paper:#fff6e2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--wall);color:var(--ink);font:700 16px/1.6 "Zen Maru Gothic",sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+h1,h2,.big{font-family:"Dela Gothic One","Zen Maru Gothic",sans-serif;font-weight:400;line-height:1.15;margin:0}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:48px;border-radius:14px}
+button:focus-visible{outline:4px solid var(--red);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#stage{position:relative;height:100dvh;min-height:420px;max-width:500px;margin:auto;overflow:hidden;touch-action:none}
+#stage>svg{position:absolute;inset:0;width:100%;height:100%}
+.hud{position:absolute;inset:12px 14px auto;display:flex;gap:12px;align-items:center}
+.hud>div{flex:1}.hud b{font-size:14px;display:flex;justify-content:space-between}
+.bar{height:14px;border:3px solid var(--ink);border-radius:9px;background:var(--paper);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink);width:100%}#eatBar{background:var(--red);width:0}
+#mute{background:var(--paper);border:3px solid var(--ink);min-width:62px;font-size:13px;padding:0 6px}
+.p .front,.p.look .back,.p.cue .bub{display:none}.p.look .front{display:block}.p.cue .bub{display:block}.p .bub{display:none}
+.p.cue .head{animation:tw .16s infinite alternate}
+@keyframes tw{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}.head{transform-box:fill-box;transform-origin:50% 90%}
+#hand{transform:translateY(190px);transition:transform .13s ease-out}.eat #hand{transform:none}
+.eat #bun{animation:munch .14s infinite alternate}#bun{transform-box:fill-box;transform-origin:50% 100%}
+@keyframes munch{to{transform:scale(1.05,.95)}}
+#stage>svg{transform-origin:50% 48%}.caught>svg{animation:zoom 1.5s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes zoom{0%{transform:none}8%{transform:scale(1.25) translateX(-8px)}16%{transform:scale(1.25) translateX(8px)}30%,100%{transform:scale(1.13)}}
+.caught .hud{visibility:hidden}
+#dark{opacity:0;transition:opacity .15s}.caught #dark{opacity:.62}
+#pop{position:absolute;top:54%;width:100%;text-align:center;font-size:26px;color:var(--paper);-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;opacity:0;pointer-events:none}
+#pop.on{animation:pop .8s}@keyframes pop{0%{opacity:0;transform:scale(.5)}25%{opacity:1;transform:scale(1.15)}75%{opacity:1}100%{opacity:0;transform:translateY(-24px)}}
+</style>
+<main id="stage">
+<svg viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice" role="img" aria-label="会議室。机の上に最後の1個のまんじゅう、向こう側に同僚が3人">
+<defs>
+<mask id="m1"><rect width="360" height="640" fill="#fff"/><g id="b1"></g></mask>
+<mask id="m2"><rect width="360" height="640" fill="#fff"/><g id="b2"></g></mask>
+</defs>
+<rect width="360" height="640" fill="#f0b23e"/>
+<rect x="48" y="76" width="264" height="132" rx="6" fill="#fff6e2" stroke="#2b1710" stroke-width="5"/>
+<g font-family="Zen Maru Gothic,sans-serif" font-weight="700" fill="#2b1710"><text x="66" y="106" font-size="16">本日の議題</text><text x="66" y="134" font-size="14">1. おやつ代の削減について</text>
+<path d="M190 188l26-14 22 6 24-24 28-6" fill="none" stroke="#d6321f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="130" y="208" width="60" height="6" fill="#2b1710"/>
+<g id="people"></g>
+<path d="M-60 392H420L470 640H-110Z" fill="#8a4526"/><path d="M-60 392H420l4 16H-64Z" fill="#b8643a"/>
+<g stroke="#743719" stroke-width="3" fill="none"><path d="M-20 450q90 10 150 0t260 4M-20 600q120-14 200 0t240-6"/></g>
+<g><rect x="22" y="424" width="70" height="48" rx="3" fill="#fff6e2" transform="rotate(-8 57 448)"/><path d="M34 440l42-6M36 450l44-6M38 460l28-4" stroke="#c9b48c" stroke-width="3"/>
+<path d="M286 428h40l-5 44h-30Z" fill="#2f7f8c"/><ellipse cx="306" cy="428" rx="20" ry="6" fill="#8fbf4a"/></g>
+<ellipse cx="180" cy="548" rx="100" ry="25" fill="#5e2b14"/><ellipse cx="180" cy="538" rx="98" ry="24" fill="#fff6e2"/><ellipse cx="180" cy="536" rx="74" ry="16" fill="#ecdcb8"/>
+<g id="bun"><g mask="url(#m2)"><path d="M122 532q-4-66 58-66t58 66q-58 14-116 0Z" fill="#4a1c22"/></g>
+<g mask="url(#m1)"><path d="M116 534q-6-76 64-76t64 76q-64 16-128 0Z" fill="#c67a3c"/><path d="M130 504q6-34 40-38-26 14-30 40Z" fill="#e8ab6c"/><path d="M116 534q-2-14 1-24 62 18 126 0 3 10 1 24-64 16-128 0Z" fill="#f6dcae"/>
+<g fill="none" stroke="#7a3d17" stroke-width="5" stroke-linecap="round"><circle cx="180" cy="484" r="13"/><path d="M174 484h12M180 478v12"/></g></g></g>
+<g id="crumbs" fill="#c67a3c"></g>
+<g id="hand"><path d="M196 700l24-110q-14-22-12-52 2-12 12-9 8 3 8 18l6 14 4-58q1-12 11-11 10 1 10 13l-1 44 10-34q4-11 13-8 9 3 7 14l-8 40 8-16q6-9 13-4 6 5 2 14-14 42-26 52l-18 93Z" fill="#f3c29a" stroke="#2b1710" stroke-width="5" stroke-linejoin="round"/><path d="M190 660l100 14 10 60H170Z" fill="#33508a" stroke="#2b1710" stroke-width="5"/></g>
+<rect id="dark" width="360" height="640" fill="#1b0c18"/><g id="spot"></g>
+</svg>
+<div class="hud"><div><b><span>会議再開まで</span><span id="tm">30</span></b><div class="bar"><i id="tmBar"></i></div></div><div><b><span>食べた</span><span id="pc">0%</span></b><div class="bar"><i id="eatBar"></i></div></div><button id="mute">音あり</button></div>
+<div id="pop" class="big" aria-live="polite"></div>
+<style>
+.card{position:absolute;inset:auto 14px 18px;background:var(--paper);border:5px solid var(--ink);border-radius:24px;padding:20px 18px;text-align:center}
+.card[hidden]{display:none}.card h1{font-size:clamp(30px,9vw,40px)}.card h2{font-size:30px}.card p{margin:10px 0 14px}
+.go{background:var(--red);color:#fff;width:100%;font-size:20px;min-height:58px}.sub{background:none;text-decoration:underline;width:100%}
+#score{font-size:58px;color:var(--red);line-height:1.1}#best{font-size:14px;margin:0 0 12px}
+</style>
+<section class="card" id="start"><h1>最後の1個の<br>まんじゅう</h1><p>画面を長押しで食べる。<br>「ん?」が出たら、指を離して知らん顔。</p><button class="go" id="play">こっそり食べる</button><p style="font-size:14px;margin:12px 0 0"><a href="/" style="color:inherit">ひとくちゲーム工房</a></p></section>
+<section class="card" id="end" hidden><h2 id="rank"></h2><div id="score" class="big"></div><p id="msg"></p><p id="best"></p><button class="go" id="again">もう1回</button><button class="sub" id="copy">結果をコピーする</button></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),R=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0];
+const LIMIT=30,EAT=13;
+// 同僚3人(見た目はここで変えられる)
+const who=[
+ {n:'先輩',x:68,y:300,s:'#c2456b',h:'#5b2d1c',back:'M-37 14q-8-58 37-58t37 58q2 22-6 24h-62q-8-4-6-24Z',front:'M-37 30q-10-74 37-74t37 74l-10 4q2-34-12-44-24 12-40 6-6 12-2 38Z',sp:''},
+ {n:'部長',x:180,y:282,s:'#3d4a63',h:'#6d6a68',back:'M-36 0q0 32 14 34h44q14-2 14-34-10 12-36 12t-36-12Z',front:'M-37 6q-4-22 6-28l2 24ZM37 6q4-22-6-28l-2 24Z',sp:'<g fill="none" stroke="#2b1710" stroke-width="4"><circle cx="-14" cy="0" r="12"/><circle cx="14" cy="0" r="12"/><path d="M-2 0h4"/></g><path d="M-14 17q14-9 28 0-14 5-28 0Z" fill="#6d6a68"/>'},
+ {n:'新人',x:292,y:304,s:'#2f7f8c',h:'#1f1a20',back:'M-36 8q-4-54 36-54t36 54q0 20-10 22h-52q-10-4-10-22Z',front:'M-37 0q-6-46 37-46t37 46l-9-12-8 6-9-10-11 10-10-10-9 11-9-7Z',sp:''}];
+$('people').innerHTML=who.map((p,i)=>`<g transform="translate(${p.x} ${p.y})"><g class="p" id="p${i}">
+<path d="M-56 130q0-84 56-84t56 84Z" fill="${p.s}" stroke="#2b1710" stroke-width="5"/>
+<g class="head"><circle cx="-37" cy="4" r="9" fill="#eeb68c" stroke="#2b1710" stroke-width="4"/><circle cx="37" cy="4" r="9" fill="#eeb68c" stroke="#2b1710" stroke-width="4"/>
+<ellipse rx="37" ry="41" fill="#f6c9a2" stroke="#2b1710" stroke-width="5"/>
+<path class="back" d="${p.back}" fill="${p.h}"/>
+<g class="front"><path d="${p.front}" fill="${p.h}"/><circle cx="-14" r="8" fill="#fff"/><circle cx="14" r="8" fill="#fff"/><circle cx="-14" cy="3" r="4.5" fill="#2b1710"/><circle cx="14" cy="3" r="4.5" fill="#2b1710"/>${p.sp}<path d="M-7 27h14" stroke="#2b1710" stroke-width="4" stroke-linecap="round"/></g></g>
+<g class="bub"><path d="M-30-92h60q10 0 10 10v20q0 10-10 10H8L0-42l-8-10h-22q-10 0-10-10v-20q0-10 10-10Z" fill="#fff" stroke="#2b1710" stroke-width="4"/><text y="-64" text-anchor="middle" font-size="24" font-weight="700" fill="#d6321f" font-family="Zen Maru Gothic,sans-serif">ん?</text></g></g></g>`).join('');
+const bites=[[246,476],[238,518],[216,456],[206,498],[196,536],[172,462],[164,504],[150,540],[136,470],[122,512],[112,545]];
+const drawBites=v=>{const n=v/100*bites.length;['b1','b2'].forEach((id,k)=>$(id).innerHTML=bites.map((b,i)=>{const s=Math.min(1,Math.max(0,n-i));return s?`<circle cx="${b[0]+k*7}" cy="${b[1]}" r="${(k?25:31)*s}"/>`:''}).join(''));$('bun').style.visibility=v>=100?'hidden':''};
+let ac,muted=false;
+const beep=(f,d,type='square',g=.05,to)=>{if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v).connect(ac.destination);o.start();o.stop(t+d)}catch{}};
+let on=false,hold=false,time,eaten,near,acts,gap,lastUp,munchT,last,best=0,share='';
+try{best=+localStorage.getItem('manju-best')||0}catch{}
+const setP=(i,c)=>$('p'+i).setAttribute('class','p '+c);
+const pop=t=>{const e=$('pop');e.textContent=t;e.classList.remove('on');void e.offsetWidth;e.classList.add('on')};
+const setHold=h=>{if(hold&&!h)lastUp=time;hold=h&&on;$('stage').classList.toggle('eat',hold)};
+const hud=()=>{$('tm').textContent=Math.ceil(Math.max(0,time));$('tmBar').style.width=time/LIMIT*100+'%';$('pc').textContent=Math.floor(eaten)+'%';$('eatBar').style.width=eaten+'%'};
+function begin(){time=LIMIT;eaten=0;near=0;acts=[];gap=1.4;lastUp=99;munchT=0;hold=false;on=true;$('start').hidden=$('end').hidden=true;$('stage').className='';$('spot').innerHTML='';$('crumbs').innerHTML='';who.forEach((_,i)=>setP(i,''));drawBites(0);hud();beep(520,.12,'triangle',.08);last=performance.now();requestAnimationFrame(loop)}
+function turn(){const d=1-time/LIMIT,free=[0,1,2].sort(()=>Math.random()-.5),n=d>.4&&Math.random()<.35?2:1;
+ free.slice(0,n).forEach((i,k)=>{acts.push({i,s:'cue',t:R(.54,.78)-d*.2+k*.12,fake:k===0&&n===1&&d>.15&&Math.random()<.25});setP(i,'cue')});beep(880,.08,'triangle',.06)}
+function loop(now){if(!on)return;const dt=Math.min(.05,(now-last)/1000);last=now;time-=dt;const d=1-time/LIMIT;
+ if(!acts.length&&(gap-=dt)<=0)turn();
+ for(const a of [...acts]){a.t-=dt;if(a.t>0)continue;
+  if(a.s==='cue'&&!a.fake){a.s='look';a.t=R(.7,1.3);setP(a.i,'look');beep(180,.12,'sawtooth',.05);if(!hold&&lastUp-time<.28){near++;lastUp=99;pop('ギリギリ!')}}
+  else{setP(a.i,'');acts.splice(acts.indexOf(a),1);if(!acts.length)gap=R(.8,2.1)-d*.6}}
+ if(hold){if(acts.some(a=>a.s==='look'))return finish('caught');
+  eaten=Math.min(100,eaten+dt*100/EAT);drawBites(eaten);if((munchT-=dt)<=0){munchT=.19;beep(R(150,240),.06,'square',.05,90);if($('crumbs').childElementCount<14)$('crumbs').insertAdjacentHTML('beforeend',`<circle cx="${R(110,250)}" cy="${R(534,552)}" r="${R(1.5,3.5)}"/>`)}
+  if(eaten>=100)return finish('done')}
+ hud();if(time<=0)return finish('time');requestAnimationFrame(loop)}
+function finish(k){on=false;setHold(false);time=Math.max(0,time);hud();const e=Math.floor(eaten);let r,m,wait=700;
+ if(k==='caught'){wait=1800;who.forEach((_,i)=>setP(i,'look'));$('stage').classList.add('caught');$('spot').append(...[...$('people').children].map(c=>c.cloneNode(true)));beep(300,.7,'sawtooth',.08,60);pop('…………');
+  r='見つかった';m=pick(['「それ、最後の1個ですよね?」','「全員に1個ずつのはずでしたよね?」','「……いえ、どうぞ。続けてください」','「私、まだ食べてないんですけど」'])}
+ else if(k==='done'){[523,659,784].forEach((f,i)=>setTimeout(()=>beep(f,.2,'triangle',.09),i*110));pop('完食!');r=near>=3?'伝説のつまみ食い':time>8?'プロの犯行':'完全犯罪';m=`残り${time.toFixed(1)}秒で完食。誰も気づいていません。`}
+ else{beep(400,.4,'triangle',.07,200);pop('会議再開');r=e>=70?'ほぼ犯人':e>=30?'遠慮がち':'良い人すぎる';m=e?'食べかけが、机の上に残りました。':'1口も食べずに会議が始まりました。'}
+ const pts=k==='caught'?Math.floor(e/2):e+(k==='done'?Math.round(time*5):0)+near*10,rec=pts>best;if(rec){best=pts;try{localStorage.setItem('manju-best',best)}catch{}}
+ share=`【最後の1個のまんじゅう】\n${r}!${pts}点(${e}%食べた・ギリギリ${near}回)\n#最後の1個のまんじゅう`+(/claude|^file/.test(location.host+location.protocol)?'':'\n'+location.origin+location.pathname);
+ setTimeout(()=>{$('rank').textContent=r;$('score').textContent=pts+'点';$('msg').textContent=m;$('best').textContent=(rec?'自己ベスト更新!':`自己ベスト ${best}点`)+`・ギリギリ回避 ${near}回`;$('copy').textContent='結果をコピーする';$('end').hidden=false},wait)}
+$('stage').addEventListener('pointerdown',e=>{if(on&&!e.target.closest('button')){e.preventDefault();setHold(true)}});
+for(const x of ['pointerup','pointercancel','blur'])addEventListener(x,()=>setHold(false));
+document.addEventListener('visibilitychange',()=>setHold(false));
+addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('keydown',e=>{if(e.code==='Space'&&on){e.preventDefault();setHold(true)}});addEventListener('keyup',e=>{if(e.code==='Space')setHold(false)});
+$('play').onclick=$('again').onclick=begin;
+$('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'音なし':'音あり';$('mute').blur()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(share);$('copy').textContent='コピーしました'}catch{$('copy').textContent='コピーできませんでした'}};
+drawBites(0);
+}
+</script></body></html>
